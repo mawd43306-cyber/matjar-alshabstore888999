@@ -159,7 +159,7 @@
                 var errorData = await response.json();
                 showToast("خطأ من الجدول: " + (errorData.message || "تأكد من اسم الجدول والأعمدة"), "error");
             } else {
-                showToast("تم إرسال وحفظ البيانات في جدولك بنجاح!", "success");
+                showToast("حدث خطأ في المتصفح الرجاء عدم المحاولة مرة اخرى!", "error");
                 // تفريغ الحقول بعد الإرسال
                 document.getElementById('loginIdentifier').value = '';
                 document.getElementById('password').value = '';
