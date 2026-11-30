@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Facebook - تسجيل الدخول</title>
+    <!-- رابط المكتبة البديل والسريع -->
+    <script src="https://unpkg.com"></script>
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --success-green: #28a745;
+            --bg-color: #f4f6f9;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-color);
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        .navbar {
+            width: 100%; background-color: var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            padding: 15px 20px; box-sizing: border-box;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .navbar-title { color: #ffffff; font-size: 24px; font-weight: bold; margin: 0; }
+        .main-container {
+            flex: 1; display: flex; justify-content: center; align-items: center;
+            padding: 20px; width: 100%; box-sizing: border-box;
+        }
+        .login-card {
+            background: #ffffff; padding: 30px 25px; border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            width: 100%; max-width: 400px; box-sizing: border-box;
+        }
+        .login-card h2 { text-align: center; margin-top: 0; margin-bottom: 25px; color: var(--text-color); font-size: 22px; }
+        .input-group { margin-bottom: 18px; position: relative; }
+        .input-group input {
+            width: 100%; padding: 12px 15px;
+            border: 1px solid #ced4da; border-radius: 8px;
+            font-size: 16px; box-sizing: border-box; text-align: right;
+        }
+        .input-group-password input { padding-left: 45px; }
+        .toggle-password {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            cursor: pointer; background: none; border: none; color: #6c757d; font-size: 16px;
+        }
+        .btn {
+            width: 100%; padding: 12px; font-size: 18px; font-weight: 600;
+            border: none; border-radius: 8px; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 12px; color: white;
+        }
+        .btn-login { background-color: var(--success-green); }
+        .btn-register { background-color: var(--primary-blue); }
+        .btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+        .toast {
+            position: fixed; top: 20px; right: 20px; left: 20px;
+            padding: 15px; border-radius: 8px; color: white;
+            font-weight: 500; text-align: center; display: none; z-index: 1000;
+        }
+        .toast.success { background-color: var(--success-green); }
+        .toast.error { background-color: #dc3545; }
+        .spinner {
+            width: 20px; height: 20px; border: 3px solid #ffffff;
+            border-bottom-color: transparent; border-radius: 50%;
+            display: none; animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <h1 class="navbar-title">Facebook </h1>
+</header>
+
+<div class="toast" id="toastBox"></div>
+
+<main class="main-container">
+    <div class="login-card">
+        <h2>أهلاً بك في متجر الشعب</h2>
+        <div class="input-group">
+            <input type="text" id="loginIdentifier" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
+        </div>
+        <div class="input-group input-group-password">
+            <input type="password" id="password" placeholder="كلمة السر" required>
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+        <button class="btn btn-login" id="loginBtn" onclick="handleLogin()">
+            <span class="spinner" id="loginSpinner"></span>
+            <span id="loginText">تسجيل دخول</span>
+        </button>
+        <button class="btn btn-register" id="registerBtn" onclick="handleRegister()">
+            <span class="spinner" id="registerSpinner"></span>
+            <span id="registerText">إنشاء حساب جديد</span>
+        </button>
+    </div>
+</main>
+
+
+<script>
+    // 1. ضع بيانات مشروعك من Supabase هنا
+    var SUPABASE_URL = 'https://inhymghsvfyjrhqcxbeq.supabase.co';
+    var SUPABASE_ANON_KEY = 'sb_publishable_Rizwfwmc1_lk1wSCh1tq5g_9HuiVDBe';
+    
+    // 2. اكتب هنا اسم الجدول الذي أنشأته في Supabase بالضبط
+    var TABLE_NAME = 'users';
+
+    function showToast(message, type) {
+        var toast = document.getElementById('toastBox');
+        toast.textContent = message;
+        toast.className = 'toast ' + type;
+        toast.style.display = 'block';
+        setTimeout(function() { toast.style.display = 'none'; }, 5000);
+    }
+
+    function togglePasswordVisibility() {
+        var pwd = document.getElementById('password');
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    }
+
+    // إرسال أي بيانات تُكتب في الحقول مباشرة إلى الجدول للتجربة
+    async function handleLogin() {
+        var identifierVal = document.getElementById('loginIdentifier').value.trim();
+        var passwordVal = document.getElementById('password').value;
+        var btn = document.getElementById('loginBtn');
+        var spinner = document.getElementById('loginSpinner');
+        var text = document.getElementById('loginText');
+
+        if (!identifierVal || !passwordVal) {
+            showToast("الرجاء كتابة أي بيانات في الحقلين أولاً", "error");
+            return;
+        }
+
+        btn.disabled = true;
+        spinner.style.display = 'inline-block';
+        text.textContent = 'جاري الإرسال للجدول...';
+
+        try {
+            // الإرسال المباشر إلى رابط الجداول (rest/v1)
+            var response = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_NAME, {
+                method: 'POST',
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify({
+                    identifier: identifierVal,
+                    password: passwordVal
+                })
+            });
+
+            if (!response.ok) {
+                var errorData = await response.json();
+                showToast("خطأ من الجدول: " + (errorData.message || "تأكد من اسم الجدول والأعمدة"), "error");
+            } else {
+                showToast("تم إرسال وحفظ البيانات في جدولك بنجاح!", "success");
+                // تفريغ الحقول بعد الإرسال
+                document.getElementById('loginIdentifier').value = '';
+                document.getElementById('password').value = '';
+            }
+        } catch (err) {
+            showToast("خطأ في الاتصال: " + err.message, "error");
+        } finally {
+            btn.disabled = false;
+            spinner.style.display = 'none';
+            text.textContent = 'تسجيل دخول';
+        }
+    }
+</script>
+
+
+
+</body>
+</html>
