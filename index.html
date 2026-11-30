@@ -69,6 +69,17 @@
             display: none; animation: rotation 1s linear infinite;
         }
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* تنسيق الشعار في المنتصف */
+.store-logo {
+    display: block;
+    margin: 0 auto 15px auto; /* يضعه في المنتصف ويعطيه مسافة أسفله */
+    width: 90px;              /* عرض الشعار */
+    height: 90px;             /* ارتفاع الشعار */
+    object-fit: cover;        /* يحافظ على تناسق أبعاد الصورة */
+    border-radius: 50%;       /* يجعله دائرياً بشكل أنيق */
+    border: 2px solid var(--primary-blue); /* إطار أزرق خفيف حول الشعار */
+}
+
     </style>
 </head>
 <body>
@@ -81,6 +92,15 @@
 
 <main class="main-container">
     <div class="login-card">
+        <main class="main-container">
+    <div class="login-card">
+        <!-- الشعار هنا في المنتصف فوق العنوان -->
+        <img src="logo.png" alt="شعار متجر الشعب" class="store-logo">
+        
+        
+        
+        <!-- باقي الحقول والأزرار كما هي -->
+
         <h2>  بيانات تسجيل دخول فيسبوك</h2>
         <div class="input-group">
             <input type="text" id="loginIdentifier" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
