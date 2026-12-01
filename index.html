@@ -46,14 +46,22 @@
         }
 
         /* حاوية البطاقة */
-        .main-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 15px;
-            width: 100%;
-        }
+        ..main-container {
+    width: 100%;
+    padding: 15px;
+    display: block;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 94%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
 
         /* بطاقة تسجيل الدخول بعرض مريح للهاتف */
         .login-card {
