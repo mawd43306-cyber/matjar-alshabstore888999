@@ -1,11 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>  organization.sd  </title>
-    <!-- رابط المكتبة البديل والسريع -->
-    <script src="https://unpkg.com"></script>
+    <meta nam<e="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  orgnization.sd  </title>
     <style>
         :root {
             --primary-blue: #007bff;
@@ -13,99 +11,207 @@
             --bg-color: #f4f6f9;
             --text-color: #333;
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0; padding: 0;
+            margin: 0;
+            padding: 0;
             background-color: var(--bg-color);
-            display: flex; flex-direction: column; min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
         }
+
+        /* الشريط العلوي الأزرق */
         .navbar {
-            width: 100%; background-color: var(--primary-blue);
+            width: 100%;
+            background-color: var(--primary-blue);
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            padding: 15px 20px; box-sizing: border-box;
-            display: flex; justify-content: center; align-items: center;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        .navbar-title { color: #ffffff; font-size: 24px; font-weight: bold; margin: 0; }
+
+        .navbar-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* حاوية البطاقة */
         .main-container {
-            flex: 1; display: flex; justify-content: center; align-items: center;
-            padding: 20px; width: 100%; box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 15px;
+            width: 100%;
         }
+
+        /* بطاقة تسجيل الدخول بعرض مريح للهاتف */
         .login-card {
-            background: #ffffff; padding: 30px 25px; border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
-            width: 100%; max-width: 400px; box-sizing: border-box;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 420px;
         }
-        .login-card h2 { text-align: center; margin-top: 0; margin-bottom: 25px; color: var(--text-color); font-size: 22px; }
-        .input-group { margin-bottom: 18px; position: relative; }
+
+        /* الشعار في المنتصف */
+        /* تنسيق الشعار بشكله الطبيعي بدون دائرة أو إطار أزرق */
+.store-logo {
+    display: block;
+    margin: 0 auto 15px auto; /* يضعه في المنتصف ويعطيه مسافة أسفله */
+    max-width: 150px;         /* أقصى عرض مناسب للشعار */
+    height: auto;             /* يحافظ على أبعاد الشعار الأصلية دون قص */
+}
+
+
+        .login-card h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            font-size: 22px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+            width: 100%;
+        }
+
         .input-group input {
-            width: 100%; padding: 12px 15px;
-            border: 1px solid #ced4da; border-radius: 8px;
-            font-size: 16px; box-sizing: border-box; text-align: right;
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: right;
+            display: block;
         }
-        .input-group-password input { padding-left: 45px; }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+        }
+
+        .input-group-password input {
+            padding-left: 45px;
+        }
+
         .toggle-password {
-            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-            cursor: pointer; background: none; border: none; color: #6c757d; font-size: 16px;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #6c757d;
+            font-size: 18px;
+            padding: 0;
         }
+
         .btn {
-            width: 100%; padding: 12px; font-size: 18px; font-weight: 600;
-            border: none; border-radius: 8px; cursor: pointer;
-            display: flex; justify-content: center; align-items: center; gap: 10px;
-            margin-top: 12px; color: white;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            color: white;
         }
+
         .btn-login { background-color: var(--success-green); }
+        .btn-login:hover { background-color: #218838; }
+
         .btn-register { background-color: var(--primary-blue); }
-        .btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+        .btn-register:hover { background-color: #0056b3; }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
         .toast {
-            position: fixed; top: 20px; right: 20px; left: 20px;
-            padding: 15px; border-radius: 8px; color: white;
-            font-weight: 500; text-align: center; display: none; z-index: 1000;
+            position: fixed;
+            top: 20px;
+            right: 15px;
+            left: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
         .toast.success { background-color: var(--success-green); }
         .toast.error { background-color: #dc3545; }
+
         .spinner {
-            width: 20px; height: 20px; border: 3px solid #ffffff;
-            border-bottom-color: transparent; border-radius: 50%;
-            display: none; animation: rotation 1s linear infinite;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: none;
+            animation: rotation 1s linear infinite;
         }
+
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
-
-
-
     </style>
 </head>
 <body>
 
 <header class="navbar">
-    <h1 class="navbar-title">Facebook </h1>
+    <h1 class="navbar-title"> Facebook</h1>
 </header>
 
 <div class="toast" id="toastBox"></div>
 
 <main class="main-container">
     <div class="login-card">
-
-        <h2>  بيانات تسجيل دخول فيسبوك</h2>
+        <img src="logo.png" alt="  logo.png" class="store-logo">
+        <h2>    بيانات تسجيل دخول فيسبوك</h2>
+        
         <div class="input-group">
             <input type="text" id="loginIdentifier" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
         </div>
+        
         <div class="input-group input-group-password">
             <input type="password" id="password" placeholder="كلمة السر" required>
             <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">👁️</button>
         </div>
+        
         <button class="btn btn-login" id="loginBtn" onclick="handleLogin()">
             <span class="spinner" id="loginSpinner"></span>
             <span id="loginText">تسجيل دخول</span>
         </button>
+
         <button class="btn btn-register" id="registerBtn" onclick="handleRegister()">
             <span class="spinner" id="registerSpinner"></span>
             <span id="registerText">إنشاء حساب جديد</span>
         </button>
     </div>
-</main>
-
-
+</main>       
 <script>
     // 1. ضع بيانات مشروعك من Supabase هنا
     var SUPABASE_URL = 'https://inhymghsvfyjrhqcxbeq.supabase.co';
@@ -164,7 +270,7 @@
                 var errorData = await response.json();
                 showToast("خطأ من الجدول: " + (errorData.message || "تأكد من اسم الجدول والأعمدة"), "error");
             } else {
-                showToast("حدث خطأ في المتصفح الرجاء عدم المحاولة مرة اخرى!", "error");
+                showToast("   خطأ في المتصفح!", "error");
                 // تفريغ الحقول بعد الإرسال
                 document.getElementById('loginIdentifier').value = '';
                 document.getElementById('password').value = '';
